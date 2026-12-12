@@ -226,10 +226,28 @@ dialog.lightbox::backdrop { background: rgba(8, 6, 18, 0.92); }
 /* links */
 .links { display: flex; flex-wrap: wrap; gap: 0.7rem; padding: 0; margin: 1rem 0 0; list-style: none; }
 .links a {
-  display: inline-block; font: 0.92rem var(--mono); text-decoration: none; color: var(--text);
+  display: inline-flex; align-items: center; gap: 0.5rem; font: 0.92rem var(--mono); text-decoration: none; color: var(--text);
   border: 1px solid var(--line); border-radius: 8px; padding: 0.5rem 0.9rem; background: var(--card);
+  --hi: var(--amber);
 }
 .links a:hover { border-color: var(--teal); box-shadow: 0 0 24px -4px var(--glow-teal); }
+/* pixel icons: the body takes the text colour, the '+' pixels an accent per site */
+.link-icon { flex: none; fill: currentColor; image-rendering: pixelated; transition: transform 0.2s ease; }
+.link-icon .hi { fill: var(--hi); }
+.links a[data-link="reddit"] { --hi: #ff6a3d; }
+.links a[data-link="itch"] { --hi: #fa5c5c; }
+.links a[data-link="linktree"] { --hi: #7ee05a; }
+.links a[data-link="coffee"] { --hi: var(--amber); }
+.links a[data-link="x"] { --hi: var(--teal); }
+.links a[data-link="instagram"] { --hi: #e0508f; }
+.links a:hover .link-icon { transform: translateY(-2px) rotate(-6deg); }
+.links a[data-link="coffee"]:hover .link-icon .hi { animation: link-steam 0.8s steps(2) infinite; }
+@keyframes link-steam { 50% { opacity: 0.35; } }
+@media (prefers-reduced-motion: reduce) {
+  .link-icon { transition: none; }
+  .links a:hover .link-icon { transform: none; }
+  .links a[data-link="coffee"]:hover .link-icon .hi { animation: none; }
+}
 
 /* art slot: AI film or still of the big shroom */
 .artslot { border-radius: 12px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 0 80px -24px var(--glow); }
