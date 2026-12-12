@@ -124,6 +124,7 @@ export const CAPS = {
   moss: { c: ['#2f4a2a', '#56803e', '#93b85a'], spot: '#eef3c8', spotLo: '#c6d39a' },
   rose: { c: ['#7a1440', '#d81f6a', '#ff6aa0'], spot: '#ffe6f0', spotLo: '#f0b4cc' },
   sky: { c: ['#1f4f8a', '#3d8fd6', '#8fd0ff'], spot: '#f2fbff', spotLo: '#c2e0f2' },
+  bile: { c: ['#4a4a12', '#8a9a1c', '#c8d84a'], spot: '#f7f6d2', spotLo: '#d6d39c' },
 };
 const STALK = ['#b39c7e', '#dccba9', '#f3e8d2'];
 
