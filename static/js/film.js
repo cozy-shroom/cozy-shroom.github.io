@@ -12,7 +12,10 @@ export function mountFilm(el) {
   const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   let current = '';
   let visible = true;
+  // the film eases toward the pointer instead of jumping to it: `aim` is where the pointer is, `pointer` where the film is
   let pointer = 0;
+  let aim = 0;
+  let lastT = 0;
   let raf = 0;
 
   // ---- video ----
@@ -104,7 +107,11 @@ export function mountFilm(el) {
     }
     if (!reduceMotion) {
       const py = Math.min(scrollY * 0.06, h * 0.025);
-      pan.style.transform = `translate3d(${(-pointer * 1.4).toFixed(2)}%,${py.toFixed(1)}px,0)`;
+      // about a third of a second to catch up, the same at any frame rate; at most 0.6% of the width either way
+      const dt = Math.min(Math.max(t - lastT, 0), 0.1);
+      pointer += (aim - pointer) * (1 - Math.exp(-dt * 3));
+      lastT = t;
+      pan.style.transform = `translate3d(${(-pointer * 0.6).toFixed(3)}%,${py.toFixed(1)}px,0)`;
     }
   }
   function loop(now) {
@@ -142,6 +149,6 @@ export function mountFilm(el) {
     kick();
   });
   addEventListener('pointermove', (e) => {
-    pointer = (e.clientX / innerWidth) * 2 - 1;
+    aim = (e.clientX / innerWidth) * 2 - 1;
   }, { passive: true });
 }
