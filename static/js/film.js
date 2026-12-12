@@ -1,21 +1,16 @@
 // A film behind a page header, in place of the drawn valley.
 // The poster is plain CSS, so it shows with no JS. This file adds the video
-// (after the page has loaded, and only the size and theme in use), a slow
-// drift with the pointer and scroll, and soft motes of light on top.
+// (after the page has loaded, and only the size and theme in use), which
+// holds still with no parallax, and soft motes of light on top.
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const saveData = !!(navigator.connection && navigator.connection.saveData);
 
 export function mountFilm(el) {
   const video = el.querySelector('video');
-  const pan = el.querySelector('.film-pan');
   const canvas = el.querySelector('canvas');
   const theme = () => (document.documentElement.dataset.theme === 'light' ? 'light' : 'dark');
   let current = '';
   let visible = true;
-  // the film eases toward the pointer instead of jumping to it: `aim` is where the pointer is, `pointer` where the film is
-  let pointer = 0;
-  let aim = 0;
-  let lastT = 0;
   let raf = 0;
 
   // ---- video ----
@@ -105,14 +100,6 @@ export function mountFilm(el) {
       g.fillStyle = grad;
       g.fillRect(x - rad, y - rad, rad * 2, rad * 2);
     }
-    if (!reduceMotion) {
-      const py = Math.min(scrollY * 0.06, h * 0.025);
-      // about a third of a second to catch up, the same at any frame rate; at most 0.6% of the width either way
-      const dt = Math.min(Math.max(t - lastT, 0), 0.1);
-      pointer += (aim - pointer) * (1 - Math.exp(-dt * 3));
-      lastT = t;
-      pan.style.transform = `translate3d(${(-pointer * 0.6).toFixed(3)}%,${py.toFixed(1)}px,0)`;
-    }
   }
   function loop(now) {
     raf = 0;
@@ -148,7 +135,4 @@ export function mountFilm(el) {
     load();
     kick();
   });
-  addEventListener('pointermove', (e) => {
-    aim = (e.clientX / innerWidth) * 2 - 1;
-  }, { passive: true });
 }
