@@ -296,3 +296,37 @@ dialog.lightbox::backdrop { background: rgba(8, 6, 18, 0.92); }
 .cookie-note button:hover, .cookie-note button:focus-visible { border-color: var(--amber); }
 @keyframes cookie-in { from { opacity: 0; transform: translateY(8px); } }
 @media (prefers-reduced-motion: reduce) { .cookie-note { animation: none; } }
+
+/* feedback form (/feedback/, script in js/feedback.js) */
+.csf { max-width: 36rem; margin: 1.5rem 0 1rem; padding: clamp(1rem, 3vw, 1.5rem); background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
+.csf-form { display: grid; gap: 1.1rem; }
+.csf-field { display: grid; gap: 0.4rem; position: relative; }
+.csf label, .csf-label { font: 600 0.92rem var(--mono); }
+.csf select, .csf textarea, .csf input[type="text"] {
+  font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 6px; padding: 0.6rem 0.7rem; width: 100%;
+}
+.csf textarea { resize: vertical; min-height: 8rem; }
+.csf select:focus-visible, .csf textarea:focus-visible, .csf input:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; border-color: transparent; }
+.csf-types { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.csf-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.csf-chip label {
+  display: inline-block; font: 500 0.88rem var(--mono); padding: 0.4rem 0.85rem; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; background: var(--bg);
+}
+.csf-chip label:hover { border-color: var(--amber); }
+.csf-chip input:checked + label { background: var(--amber); border-color: var(--amber); color: #1c1326; }
+:root[data-theme="light"] .csf-chip input:checked + label { color: #fff8ea; }
+.csf-chip input:focus-visible + label { outline: 2px solid var(--teal); outline-offset: 2px; }
+.csf-counter { justify-self: end; font: 0.78rem var(--mono); color: var(--muted); }
+.csf-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.csf-submit, .csf-again {
+  justify-self: start; font: 600 0.95rem var(--mono); cursor: pointer; color: #1c1326; background: var(--amber);
+  border: 0; border-radius: 6px; padding: 0.62rem 1.05rem; box-shadow: 0 3px 0 rgba(0, 0, 0, 0.35);
+}
+:root[data-theme="light"] .csf-submit, :root[data-theme="light"] .csf-again { color: #fff8ea; }
+.csf-submit:hover, .csf-again:hover { filter: brightness(1.08); }
+.csf-submit:disabled { opacity: 0.6; cursor: wait; }
+.csf-status { margin: 0; min-height: 1.3em; font-size: 0.92rem; color: var(--muted); }
+.csf-status.csf-error { color: var(--red); }
+.csf-thanks-title { font: 700 1.2rem var(--mono); margin: 0 0 0.3rem; }
